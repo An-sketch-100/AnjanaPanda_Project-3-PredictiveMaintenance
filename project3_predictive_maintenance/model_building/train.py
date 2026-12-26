@@ -239,7 +239,15 @@ def run_model_building_pipeline():
 
             sig = inspect.signature(mlflow.sklearn.log_model)
             if 'skops_trusted_types' in sig.parameters:
-                mlflow.sklearn.log_model(best_model_object, "model", skops_trusted_types=['xgboost.core.Booster', 'xgboost.sklearn.XGBClassifier'])
+                mlflow.sklearn.log_model(
+                    best_model_object, 
+                    "model", 
+                    skops_trusted_types=[
+                        'xgboost.core.Booster', 
+                        'xgboost.sklearn.XGBClassifier',
+                        'sklearn.tree._tree.Tree'
+                    ]
+                )
             else:
                 mlflow.sklearn.log_model(best_model_object, "model")
 
