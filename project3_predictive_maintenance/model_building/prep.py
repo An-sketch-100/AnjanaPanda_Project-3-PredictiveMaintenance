@@ -64,7 +64,7 @@ def clean_and_prepare_data():
         print(f"  - Preprocessor pipeline saved successfully to {deployment_dir}/preprocessor.joblib")
         print(f"  - Processed data splits (Xtrain, ytrain, Xtest, ytest) successfully saved to local workspace repository at: {data_splits_dir}/")
         print(f"  - Train features shape: {X_train.shape} | Test features shape: {X_test.shape}\n")
-        
+
         print("\n[DATA_PREPARATION] ✓ Success : Data splits stratified, scaled, and preprocessor serialized successfully.\n")
     except Exception as e:
         print(f"\n[DATA_PREPARATION] ✗ Failure : Data preparation pipeline failed. Error details: {e}\n")
