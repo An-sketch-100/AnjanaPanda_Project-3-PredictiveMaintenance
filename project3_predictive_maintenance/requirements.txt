@@ -1,7 +1,13 @@
-pandas>=2.0.0
-xgboost==2.0.3
-scikit-learn==1.6.0
-joblib==1.3.2
-mlflow==3.0.1
-streamlit>=1.35.0
-numpy>=2.0.0
+# =====================================================================
+# MASTER PIPELINE WORKSPACE RUNTIME DEPENDENCIES
+# =====================================================================
+# These packages must match the local environment and the GitHub runner environment.
+# Keeping exact version locks prevents unexpected unpickling and model scoring errors.
+
+pandas>=2.0.0          # High-performance data manipulation
+xgboost==2.0.3         # Machine Learning modeling engine
+scikit-learn==1.6.0    # Preprocessor scaler and model validation tools
+joblib==1.3.2          # Model and scaler deserialization framework
+mlflow==3.0.1          # MLOps experiment tracking tracking metrics
+streamlit>=1.35.0      # Production dashboard serving library
+numpy>=2.0.0           # Multi-dimensional numeric arrays processing
