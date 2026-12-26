@@ -17,6 +17,17 @@ st.set_page_config(
     layout="centered"
 )
 
+st.markdown(
+    """
+    <style>
+    [data-testid="stMetricValue"] {
+        font-size: 1.6rem !important; /* Reduces the default font size to make long strings fit */
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 # cache_resource saves memory by keeping model assets permanently loaded in background memory
 # This avoids slow reloading processes during subsequent user browser requests
 @st.cache_resource
