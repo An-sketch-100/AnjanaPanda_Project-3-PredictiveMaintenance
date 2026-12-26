@@ -2,7 +2,7 @@
 # GITHUB ACTIONS CONTINUOUS INTEGRATION & CONTINUOUS DELIVERY PIPELINE
 # =====================================================================
 # This workflow automates our complete data-to-deployment ML lifecycle.
-# It validates dataset registration, executes dataset preparation, 
+# It validates dataset registration, executes dataset preparation,
 # runs automated model retraining, and pushes the champion back to the repo.
 
 name: Engine Predictive Maintenance Pipeline
