@@ -47,13 +47,13 @@ try:
     preprocessor, model = load_artifacts()
     artifacts_loaded = True
     # Success print statement confirming complete execution of Step 2 (Artifact Deserialization)
-    print("\n[DEPLOYMENT - STEP 2] ✓ Success: Serialized artifacts (preprocessor.joblib and best_model.joblib) loaded and synchronized successfully.\n")
+    print("\n[DEPLOYMENT - STEP 2] ✓ Success : Serialized artifacts (preprocessor.joblib and best_model.joblib) loaded and synchronized successfully.\n")
 except Exception as e:
     # Present diagnostic errors if artifacts are missing or corrupted (e.g. version mismatches)
     st.error(f"Error loading serialized assets: {e}")
     artifacts_loaded = False
     # Failure print statement confirming complete failure of Step 2
-    print(f"\n[DEPLOYMENT - STEP 2] ✗ Failure: Failed to load serialized assets (preprocessor.joblib or best_model.joblib). Error details: {e}\n")
+    print(f"\n[DEPLOYMENT - STEP 2] ✗ Failure : Failed to load serialized assets (preprocessor.joblib or best_model.joblib). Error details: {e}\n")
 
 # Display main header text and telemetry guide
 st.title("⚙️ Engine Predictive Maintenance")
@@ -92,12 +92,12 @@ if artifacts_loaded:
         input_df = pd.DataFrame([input_dict])
 
         # Success print statement confirming complete configuration and initialization of UI layouts
-        print("[DEPLOYMENT - STEP 3] ✓ Success: Streamlit application interface components and form containers built successfully.")
+        print("[DEPLOYMENT - STEP 3] ✓ Success : Streamlit application interface components and form containers built successfully.")
         ui_built = True
 
     except Exception as e:
         st.error(f"Error building Streamlit user interface: {e}")
-        print(f"[DEPLOYMENT - STEP 3] ✗ Failure: Failed to build Streamlit user interface widgets or form containers. Error details: {e}")
+        print(f"[DEPLOYMENT - STEP 3] ✗ Failure : Failed to build Streamlit user interface widgets or form containers. Error details: {e}")
         ui_built = False
 
     if ui_built:
