@@ -41,6 +41,6 @@ try:
     print("\nTarget column preview (Engine Condition) :\n")
     print(df_engine_data["Engine Condition"].describe(),"\n")
 
-    print("\n[DATA_REGISTRATION] ✓ Success: Dataset parsed, verified against physical schema, and registered successfully.\n")
+    print("\n[DATA_REGISTRATION] ✓ Success : Dataset parsed, verified against physical schema, and registered successfully.\n")
 except Exception as e:
-    print(f"\n[DATA_REGISTRATION] ✗ Failure: Dataset registration workflow failed. Error details: {e}\n")
+    print(f"\n[DATA_REGISTRATION] ✗ Failure : Dataset registration workflow failed. Error details: {e}\n")
