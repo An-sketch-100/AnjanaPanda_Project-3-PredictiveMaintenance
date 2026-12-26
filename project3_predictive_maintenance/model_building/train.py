@@ -40,7 +40,7 @@ try:
     urllib.request.urlopen(tracking_url, timeout=2)
     mlflow.set_tracking_uri(tracking_url)
     print(f"\n[MLFLOW] Connected to tracking server at {tracking_url}")
-    print("\n[MODEL_BUILDING - STEP 1] ✓ Success: Established tracking server gateway connection.")
+    print("\n[MODEL_BUILDING - STEP 1] ✓ Success : Established tracking server gateway connection.")
 except Exception as e:
     print(f"\n[MLFLOW] Tracking server on port 5001 not active ({e}). Defaulting to file system logging.")
     print("\n[MODEL_BUILDING - STEP 1] - Neutral: Defaulted to local filesystem tracking directory.")
@@ -54,9 +54,9 @@ try:
 
     # Enable automatic sklearn tracking (parameters, metrics, and models)
     mlflow.sklearn.autolog(max_tuning_runs=None, silent=True)
-    print("\n[MODEL_BUILDING - STEP 1.1] ✓ Success: MLflow autologging configurations registration.")
+    print("\n[MODEL_BUILDING - STEP 1.1] ✓ Success : MLflow autologging configurations registration.")
 except Exception as e:
-    print(f"\n[MODEL_BUILDING - STEP 1.1] ✗ Failure: Failed to register MLflow autologging configurations: {e}")
+    print(f"\n[MODEL_BUILDING - STEP 1.1] ✗ Failure : Failed to register MLflow autologging configurations: {e}")
 
 def run_model_building_pipeline():
     # =====================================================================
@@ -69,9 +69,9 @@ def run_model_building_pipeline():
         y_train = pd.read_csv(os.path.join(splits_dir, "ytrain.csv")).values.ravel()
         y_test = pd.read_csv(os.path.join(splits_dir, "ytest.csv")).values.ravel()
 
-        print("\n[MODEL_BUILDING - STEP 2] ✓ Success: Loaded prepared train and test dataset splits from local workspace.")
+        print("\n[MODEL_BUILDING - STEP 2] ✓ Success : Loaded prepared train and test dataset splits from local workspace.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 2] ✗ Failure: Could not load data splits from local workspace directory. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 2] ✗ Failure : Could not load data splits from local workspace directory. Error: {e}")
         raise e
 
     # =====================================================================
@@ -82,9 +82,9 @@ def run_model_building_pipeline():
         pos_count = (y_train == 1).sum()
         scale_pos_weight = neg_count / pos_count
         print(f"\nDataset Balance Verification -> Normal (0): {neg_count} | Faulty (1): {pos_count}. Factor: {scale_pos_weight:.4f}")
-        print("\n[MODEL_BUILDING - STEP 3] ✓ Success: Dynamically calculated class imbalance factor for minority penalty weights.")
+        print("\n[MODEL_BUILDING - STEP 3] ✓ Success : Dynamically calculated class imbalance factor for minority penalty weights.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 3] ✗ Failure: Could not calculate dataset class balance parameters. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 3] ✗ Failure : Could not calculate dataset class balance parameters. Error: {e}")
         raise e
 
     # =====================================================================
@@ -99,9 +99,9 @@ def run_model_building_pipeline():
             "GradientBoosting": GradientBoostingClassifier(random_state=42),
             "XGBoost": xgb.XGBClassifier(scale_pos_weight=scale_pos_weight, random_state=42, eval_metric='logloss')
         }
-        print("\n[MODEL_BUILDING - STEP 4] ✓ Success: Defined all 6 pipeline baseline candidate classifiers.")
+        print("\n[MODEL_BUILDING - STEP 4] ✓ Success : Defined all 6 pipeline baseline candidate classifiers.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 4] ✗ Failure: Could not define the baseline classifiers. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 4] ✗ Failure : Could not define the baseline classifiers. Error: {e}")
         raise e
 
     # =====================================================================
@@ -120,9 +120,9 @@ def run_model_building_pipeline():
                 mlflow.log_metric("mean_cv_f1", mean_cv_f1)
                 baseline_cv_f1s[name] = mean_cv_f1
                 print(f"  {name:16} | Mean Train CV-F1: {mean_cv_f1:.4f}")
-        print("\n[MODEL_BUILDING - STEP 5] ✓ Success: Evaluated all baseline classifiers via 3-fold cross-validation with MLflow logs.")
+        print("\n[MODEL_BUILDING - STEP 5] ✓ Success : Evaluated all baseline classifiers via 3-fold cross-validation with MLflow logs.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 5] ✗ Failure: An error occurred during cross-validation analysis. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 5] ✗ Failure : An error occurred during cross-validation analysis. Error: {e}")
         raise e
 
     # =====================================================================
@@ -132,9 +132,9 @@ def run_model_building_pipeline():
         sorted_baselines = sorted(baseline_cv_f1s.items(), key=lambda x: x[1], reverse=True)
         top_3_baseline_names = [name for name, _ in sorted_baselines[:3]]
         print(f"\nTop 3 Baseline Models Selected for Tuning: {top_3_baseline_names}")
-        print("\n[MODEL_BUILDING - STEP 6] ✓ Success: Programmatically filtered top 3 candidate architectures for optimization.")
+        print("\n[MODEL_BUILDING - STEP 6] ✓ Success : Programmatically filtered top 3 candidate architectures for optimization.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 6] ✗ Failure: Could not rank and extract top models for tuning. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 6] ✗ Failure : Could not rank and extract top models for tuning. Error: {e}")
         raise e
 
     # =====================================================================
@@ -149,9 +149,9 @@ def run_model_building_pipeline():
             "GradientBoosting": {'n_estimators': [50, 100, 150], 'learning_rate': [0.01, 0.05, 0.1], 'max_depth': [3, 5, 7]},
             "XGBoost": {'learning_rate': [0.01, 0.05, 0.1], 'max_depth': [3, 5, 7], 'n_estimators': [100, 200]}
         }
-        print("\n[MODEL_BUILDING - STEP 7] ✓ Success: Defined hyperparameter tuning grids matching selected algorithms.")
+        print("\n[MODEL_BUILDING - STEP 7] ✓ Success : Defined hyperparameter tuning grids matching selected algorithms.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 7] ✗ Failure: Could not set up parameter tuning grid space. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 7] ✗ Failure : Could not set up parameter tuning grid space. Error: {e}")
         raise e
 
     # =====================================================================
@@ -192,9 +192,9 @@ def run_model_building_pipeline():
                 best_model_object = base_models[name]
                 best_model_name = name
                 best_params = {"baseline": "true"}
-        print("\n[MODEL_BUILDING - STEP 8] ✓ Success: Completed grid search optimization and isolated the champion model.")
+        print("\n[MODEL_BUILDING - STEP 8] ✓ Success : Completed grid search optimization and isolated the champion model.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 8] ✗ Failure: Fine-tuning phase optimization failed. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 8] ✗ Failure : Fine-tuning phase optimization failed. Error: {e}")
         raise e
 
     # =====================================================================
@@ -221,9 +221,9 @@ def run_model_building_pipeline():
         print(f"  - Test F1-Score:  {test_f1:.4f}")
         print(f"  - Test Recall:    {test_recall:.4f}")
         print(f"  - Test Accuracy:  {test_acc:.4f}")
-        print("\n[MODEL_BUILDING - STEP 9] ✓ Success: Serialized best_model.joblib binary into the deployment folder.")
+        print("\n[MODEL_BUILDING - STEP 9] ✓ Success : Serialized best_model.joblib binary into the deployment folder.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 9] ✗ Failure: Production model serialization failed. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 9] ✗ Failure : Production model serialization failed. Error: {e}")
         raise e
 
     # =====================================================================
@@ -245,9 +245,9 @@ def run_model_building_pipeline():
 
             with open("project3_predictive_maintenance/model_building/best_params.json", "w") as f:
                 json.dump({"best_algorithm": best_model_name, "parameters": best_params, "test_f1_score": test_f1}, f)
-        print("\n[MODEL_BUILDING - STEP 10] ✓ Success: Logged performance metrics and registered champion model artifact with MLflow repository.")
+        print("\n[MODEL_BUILDING - STEP 10] ✓ Success : Logged performance metrics and registered champion model artifact with MLflow repository.")
     except Exception as e:
-        print(f"\n[MODEL_BUILDING - STEP 10] ✗ Failure: Logging of final production releases with MLflow failed. Error: {e}")
+        print(f"\n[MODEL_BUILDING - STEP 10] ✗ Failure : Logging of final production releases with MLflow failed. Error: {e}")
         raise e
 
 if __name__ == "__main__":
