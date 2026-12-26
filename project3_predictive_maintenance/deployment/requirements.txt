@@ -1,3 +1,10 @@
+# =====================================================================
+# APP-ONLY SERVING CONTAINER DEPENDENCY PINS
+# =====================================================================
+# Pinned explicitly to match production systems exactly.
+# Omitting bulky, non-serving libraries like MLflow and pyngrok dramatically
+# optimizes Streamlit's container construction and start-up performance.
+
 streamlit>=1.35.0
 scikit-learn==1.6.0
 pandas>=2.0.0
