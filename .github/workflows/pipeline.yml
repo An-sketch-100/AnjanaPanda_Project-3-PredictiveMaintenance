@@ -1,3 +1,10 @@
+# =====================================================================
+# GITHUB ACTIONS CONTINUOUS INTEGRATION & CONTINUOUS DELIVERY PIPELINE
+# =====================================================================
+# This workflow automates our complete data-to-deployment ML lifecycle.
+# It validates dataset registration, executes dataset preparation, 
+# runs automated model retraining, and pushes the champion back to the repo.
+
 name: Engine Predictive Maintenance Pipeline
 
 on:
@@ -63,6 +70,9 @@ jobs:
           name: model-preprocessor
           path: project3_predictive_maintenance/deployment/preprocessor.joblib
 
+  # =====================================================================
+  # MODEL RETRAINING, TRACKING & VERSION CONTROLLING STAGE
+  # =====================================================================
   model-training:
     needs: data-prep
     runs-on: ubuntu-latest
@@ -96,5 +106,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add project3_predictive_maintenance/deployment/best_model.joblib project3_predictive_maintenance/deployment/preprocessor.joblib project3_predictive_maintenance/model_building/best_params.json
-          git commit -m "Add trained model [skip ci]" || echo "No changes to commit"
+          # Code Comment: Commit modifications to the repository and print whether the update succeeded or encountered no changes.
+          git commit -m "Add trained model [skip ci]" && echo "[DEPLOYMENT - PIPELINE] ✓ Success: Successfully updated and committed new production model artifacts to the branch." || echo "[DEPLOYMENT - PIPELINE] - Neutral: No changes detected in model metrics or params; skipping workspace commit."
           git push
